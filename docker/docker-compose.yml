@@ -1,0 +1,19 @@
+services:
+  mangodb:
+    image: mongo:7-jammy
+    
+    container_name: mangodb
+    
+    ports:
+      - "27002:27017"
+
+    volumes:
+      - ./mangodb:/data/db
+
+    networks:
+      - backend
+    
+    restart: always
+
+networks:
+  backend:
